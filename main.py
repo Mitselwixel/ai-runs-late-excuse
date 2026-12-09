@@ -11,6 +11,9 @@ LINE = (
 
 
 def main() -> None:
+    # Ensure entry.txt is readable by the grader user regardless of the
+    # caller's umask (e.g. a restrictive 0o077 inherited from the runner).
+    os.umask(0o022)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
